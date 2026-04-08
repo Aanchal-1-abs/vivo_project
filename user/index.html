@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/user/styles.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout top-nav-layout">
+        
+        <!-- Top Navbar Layout instead of Sidebar -->
+        <!-- Mobile Menu Backdrop -->
+        <div id="menuBackdrop" class="menu-backdrop"></div>
+
+        <header class="top-navbar">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <h2>User Panel</h2>
+                </div>
+                
+                <nav class="horizontal-nav" id="mainNav">
+                    <!-- Sidebar Header (Mobile Only) -->
+                    <div class="sidebar-mobile-header" id="mainNavHeader">
+                        <h3>Menu</h3>
+                        <button id="closeSidebar" class="close-sidebar-btn"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+
+                    <a href="#" class="nav-item-link dropdown-item" data-parent="home-section" data-target="home-dashboard"><i class="fa-solid fa-house"></i> Home</a>
+                    
+                    <div class="nav-dropdown-container mobile-accordion" id="masterAccordion">
+                        <button class="nav-pill accordion-trigger"><i class="fa-solid fa-database"></i> Master <i class="fa-solid fa-chevron-down chevron-icon"></i></button>
+                        <div class="nav-dropdown">
+                            <a href="#" class="dropdown-item" data-parent="master-section" data-target="retailer-list"><i class="fa-solid fa-store"></i> Retailer</a>
+                            <a href="#" class="dropdown-item" data-parent="master-section" data-target="item-list"><i class="fa-solid fa-box"></i> Item</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-container mobile-accordion" id="importAccordion">
+                        <button class="nav-pill accordion-trigger"><i class="fa-solid fa-cloud-arrow-up"></i> Import <i class="fa-solid fa-chevron-down chevron-icon"></i></button>
+                        <div class="nav-dropdown">
+                            <a href="#" class="dropdown-item" data-parent="import-section" data-target="import-income"><i class="fa-solid fa-arrow-trend-up"></i> Sales Upload</a>
+                            <a href="#" class="dropdown-item" data-parent="import-section" data-target="import-expense"><i class="fa-solid fa-arrow-trend-down"></i> Expense Upload</a>
+                        </div>
+                    </div>
+
+                    <a href="#" class="nav-item-link dropdown-item" data-parent="report-section" data-target="final-report-view"><i class="fa-solid fa-file-invoice"></i> Report</a>
+
+                    <a href="login.html" class="nav-item-link logout-btn-item">
+                        <i class="fa-solid fa-right-from-bracket"></i> <span class="hide-mobile">Logout</span>
+                    </a>
+                </nav>
+
+                <button id="mobileMenuToggle" class="mobile-toggle-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content (Full Width Now) -->
+        <main class="main-content full-width">
+
+            <!-- ==============================
+                 HOME SECTION
+            =============================== -->
+            <section class="content-section active" id="home-section">
+                <div class="sub-section active" id="home-dashboard">
+                    <div class="sub-section-header">
+                        <h3>Dashboard Overview</h3>
+                    </div>
+                    <div class="dashboard-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; padding: 1.5rem;">
+                        <div class="stat-card" style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+                            <div class="stat-title" style="color: #6b7280; font-size: 0.875rem; font-weight: 500;">Total Retailers</div>
+                            <div class="stat-value" style="color: #111827; font-size: 1.5rem; font-weight: 600; margin-top: 0.5rem;">1,248</div>
+                        </div>
+                        <div class="stat-card" style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+                            <div class="stat-title" style="color: #6b7280; font-size: 0.875rem; font-weight: 500;">Active Models</div>
+                            <div class="stat-value" style="color: #111827; font-size: 1.5rem; font-weight: 600; margin-top: 0.5rem;">42</div>
+                        </div>
+                        <div class="stat-card" style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
+                            <div class="stat-title" style="color: #6b7280; font-size: 0.875rem; font-weight: 500;">Imported Income (Yesterday)</div>
+                            <div class="stat-value" style="color: #10B981; font-size: 1.5rem; font-weight: 600; margin-top: 0.5rem;">₹ 12,45,000</div>
+                        </div>
+                    </div>
+                    <div style="padding: 0 1.5rem 1.5rem; display: flex; justify-content: flex-end;">
+                        <button id="systemResetBtn" class="btn-outline" style="color: #dc2626; border-color: #fca5a5; background: #fff1f1; font-size: 0.85rem; padding: 0.5rem 1rem;">
+                            <i class="fa-solid fa-trash-can"></i> Clear All System Data
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================
+                 MASTER SECTION
+            =============================== -->
+            <section class="content-section" id="master-section">
+                <!-- Retailer Sub-section -->
+                <div class="sub-section" id="retailer-list">
+                    <div class="sub-section-header">
+                        <h3>Retailer Master List</h3>
+                        <div class="header-actions">
+                            <button class="btn-import action-pill-btn" id="openCreateRetailerBtn" title="Create Retailer"><i class="fa-solid fa-plus"></i> <span class="hide-mobile">Create Retailer</span></button>
+                        </div>
+                    </div>
+                    <div class="list-container horizontal-scroll">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>S.NO</th>
+                                    <th>RETAILER NAME</th>
+                                    <th>RETAILER CODE</th>
+                                    <th>MD NAME</th>
+                                    <th>BRANCH</th>
+                                    <th>SUB-BRANCH</th>
+                                    <th>ADDRESS</th>
+                                    <th>MOBILE</th>
+                                    <th>EMAIL</th>
+                                    <th style="width:100px; text-align:center;">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="retailerTableBody">
+                                <!-- JS injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Retailer Pagination -->
+                    <div class="table-pagination" id="retailerPagination">
+                        <div class="pagination-info">Showing <span id="retailerRange">0-0</span> of <span id="retailerTotal">0</span> records</div>
+                        <div class="pagination-controls">
+                            <div class="page-size-selector">
+                                <span>Rows:</span>
+                                <select id="retailerPageSize">
+                                    <option value="50">50</option>
+                                    <option value="75">75</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </div>
+                            <div class="page-buttons">
+                                <button class="btn-page" id="retailerPrevBtn" disabled><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                                <button class="btn-page" id="retailerNextBtn" disabled>Next <i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Sub-section -->
+                <div class="sub-section" id="item-list">
+                    <div class="sub-section-header">
+                        <h3>Item Master List</h3>
+                        <div class="header-actions">
+                            <button class="btn-import action-pill-btn" id="openCreateItemBtn" title="Create Item"><i class="fa-solid fa-plus"></i> <span class="hide-mobile">Create Item</span></button>
+                        </div>
+                    </div>
+                    <div class="table-container horizontal-scroll">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>S.NO</th>
+                                    <th>MODEL NAME</th>
+                                    <th>MODEL PRICE</th>
+                                    <th>PROFIT MARGIN</th>
+                                    <th>LATEST UPDATE</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="itemTableBody">
+                                <!-- JS injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Item Pagination -->
+                    <div class="table-pagination" id="itemPagination">
+                        <div class="pagination-info">Showing <span id="itemRange">0-0</span> of <span id="itemTotal">0</span> records</div>
+                        <div class="pagination-controls">
+                            <div class="page-size-selector">
+                                <span>Rows:</span>
+                                <select id="itemPageSize">
+                                    <option value="50">50</option>
+                                    <option value="75">75</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </div>
+                            <div class="page-buttons">
+                                <button class="btn-page" id="itemPrevBtn" disabled><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                                <button class="btn-page" id="itemNextBtn" disabled>Next <i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================
+                 IMPORT SECTION
+            =============================== -->
+            <section class="content-section" id="import-section">
+                <!-- Income Upload Sub-section -->
+                <div class="sub-section" id="import-income">
+                    <div class="sub-section-header final-report-header">
+                        <div class="header-left">
+                            <div class="report-icon" style="background:#E0F2FE; color:#0284C7;"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                            <div>
+                                <h3 style="margin:0; font-size:1.4rem;">Sales Upload</h3>
+                                <p class="text-muted-small" style="margin:0;">Imported Records: <span id="salesTotalRecords">0</span></p>
+                            </div>
+                        </div>
+                        <div class="header-actions custom-toolbar">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="salesSearch" placeholder="Search by IMEI, MD Name, Retailer...">
+                            </div>
+                            <div class="flex-row">
+                                <button class="btn-outline-green" id="exportSalesBtn"><i class="fa-solid fa-download"></i> <span class="hide-mobile">Export</span></button>
+                                <button class="btn-outline" id="openFilterBtnSales"><i class="fa-solid fa-filter"></i> <span class="hide-mobile">Filter</span></button>
+                                <button class="btn-outline" id="openManageReportBtnSales"><i class="fa-solid fa-sliders"></i> <span class="hide-mobile">Manage Report</span></button>
+                                <button class="btn-import" id="importExcelBtn"><i class="fa-solid fa-file-excel"></i> <span class="hide-mobile">Import File</span></button>
+                            </div>
+                            <input type="file" id="excelInput" hidden accept=".xlsx, .xls">
+                        </div>
+                    </div>
+                    <div class="table-container horizontal-scroll">
+                        <table class="report-table" id="reportTable">
+                            <thead>
+                                <tr>
+                                    <th>S.NO</th>
+                                    <th>UPLOAD DATE</th>
+                                    <th>IMEI</th>
+                                    <th>MD NAME</th>
+                                    <th>BRAND</th>
+                                    <th>SUB-BRAND</th>
+                                    <th>RETAILER CODE</th>
+                                    <th>RETAILER NAME</th>
+                                    <th>UPDATED MODEL</th>
+                                    <th>QUANTITY</th>
+                                    <th>MOP</th>
+                                    <th>MOP SLAB</th>
+                                    <th>TL NAME</th>
+                                    <th>BSM NAME</th>
+                                    <th>CLUB</th>
+                                    <th>NLP</th>
+                                    <th>DP</th>
+                                    <th>PURCHASE DATE</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dealerActivationsTable">
+                                <!-- JS injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Sales Pagination -->
+                    <div class="table-pagination" id="salesPagination">
+                        <div class="pagination-info">Showing <span id="salesRange">0-0</span> of <span id="salesTotal">0</span> records</div>
+                        <div class="pagination-controls">
+                            <div class="page-size-selector">
+                                <span>Rows:</span>
+                                <select id="salesPageSize">
+                                    <option value="50">50</option>
+                                    <option value="75">75</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </div>
+                            <div class="page-buttons">
+                                <button class="btn-page" id="salesPrevBtn" disabled><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                                <button class="btn-page" id="salesNextBtn" disabled>Next <i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expense Sub-section -->
+                <div class="sub-section" id="import-expense">
+                    <div class="sub-section-header final-report-header">
+                        <div class="header-left">
+                            <div class="report-icon" style="background:#FEE2E2; color:#DC2626;"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                            <div>
+                                <h3 style="margin:0; font-size:1.4rem;">Expense Upload</h3>
+                                <p class="text-muted-small" style="margin:0;">Voucher Records: <span id="expenseTotalRecords">0</span></p>
+                            </div>
+                        </div>
+                        <div class="header-actions custom-toolbar">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="expenseSearch" placeholder="Search by Head, Ledger, Narration...">
+                            </div>
+                            <div class="flex-row">
+                                <button class="btn-outline-green" id="exportExpenseBtn"><i class="fa-solid fa-download"></i> <span class="hide-mobile">Export</span></button>
+                                <button class="btn-outline" id="openFilterBtnExpense"><i class="fa-solid fa-filter"></i> <span class="hide-mobile">Filter</span></button>
+                                <button class="btn-outline" id="openManageReportBtnExpense"><i class="fa-solid fa-sliders"></i> <span class="hide-mobile">Manage Report</span></button>
+                                <button class="btn-outline" id="seedExpenseBtn" style="border-color: #3b82f6; color: #3b82f6;"><i class="fa-solid fa-flask"></i> <span class="hide-mobile">Seed</span></button>
+                                <button class="btn-import" id="importExpenseExcelBtn">
+                                    <i class="fa-solid fa-file-excel"></i> <span class="hide-mobile">Import</span>
+                                </button>
+                            </div>
+                            <input type="file" id="expenseExcelInput" hidden accept=".xlsx, .xls">
+                        </div>
+                    </div>
+                    
+                    <div class="list-container horizontal-scroll">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>S.NO</th>
+                                    <th>vch No</th>
+                                    <th>Date</th>
+                                    <th>Head</th>
+                                    <th>Ledger Name</th>
+                                    <th>Amount</th>
+                                    <th>Narration</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenseTableBody">
+                                <!-- JS injected -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Expense Pagination -->
+                    <div class="table-pagination" id="expensePagination">
+                        <div class="pagination-info">Showing <span id="expenseRange">0-0</span> of <span id="expenseTotal">0</span> records</div>
+                        <div class="pagination-controls">
+                            <div class="page-size-selector">
+                                <span>Rows:</span>
+                                <select id="expensePageSize">
+                                    <option value="50">50</option>
+                                    <option value="75">75</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </div>
+                            <div class="page-buttons">
+                                <button class="btn-page" id="expensePrevBtn" disabled><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                                <button class="btn-page" id="expenseNextBtn" disabled>Next <i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================
+                 REPORT SECTION
+            =============================== -->
+            <section class="content-section" id="report-section">
+                <div class="sub-section" id="final-report-view">
+                    <div class="sub-section-header final-report-header">
+                        <div class="header-left">
+                            <div class="report-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                            <div>
+                                <h3 style="margin:0; font-size:1.4rem;">Final Report</h3>
+                                <p class="text-muted-small" style="margin:0;">Total Records: <span id="finalTotalRecords">0</span></p>
+                            </div>
+                        </div>
+                        <div class="header-actions custom-toolbar">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" placeholder="Search by IMEI, MD Name, Retailer...">
+                            </div>
+                            <div class="flex-row">
+                                <button class="btn-outline-green" id="exportReportBtn"><i class="fa-solid fa-download"></i> <span class="hide-mobile">Export</span></button>
+                                <button class="btn-outline" id="openFilterBtn"><i class="fa-solid fa-filter"></i> <span class="hide-mobile">Filter</span></button>
+                                <button class="btn-outline" id="openManageReportBtn"><i class="fa-solid fa-sliders"></i> <span class="hide-mobile">Manage Report</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-container horizontal-scroll">
+                        <table class="report-table" id="reportTableSummary">
+                            <thead>
+                                <tr>
+                                    <th>S.NO</th>
+                                    <th>UPLOAD DATE</th>
+                                    <th>IMEI</th>
+                                    <th>MD NAME</th>
+                                    <th>BRAND</th>
+                                    <th>SUB-BRAND</th>
+                                    <th>RETAILER CODE</th>
+                                    <th>RETAILER NAME</th>
+                                    <th>UPDATED MODEL</th>
+                                    <th>QUANTITY</th>
+                                    <th>MOP</th>
+                                    <th>MOP SLAB</th>
+                                    <th>TL NAME</th>
+                                    <th>BSM NAME</th>
+                                    <th>CLUB</th>
+                                    <th>NLP</th>
+                                    <th>DP</th>
+                                    <th>PURCHASE DATE</th>
+                                </tr>
+                            </thead>
+                            <tbody id="finalReportTableBody">
+                                <!-- JS injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Report Pagination -->
+                    <div class="table-pagination" id="reportPagination">
+                        <div class="pagination-info">Showing <span id="reportRange">0-0</span> of <span id="reportTotal">0</span> records</div>
+                        <div class="pagination-controls">
+                            <div class="page-size-selector">
+                                <span>Rows:</span>
+                                <select id="reportPageSize">
+                                    <option value="50">50</option>
+                                    <option value="75">75</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </div>
+                            <div class="page-buttons">
+                                <button class="btn-page" id="reportPrevBtn" disabled><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                                <button class="btn-page" id="reportNextBtn" disabled>Next <i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Filter & Sort Modal -->
+    <div class="modal-overlay" id="filterModal">
+        <div class="modal compact-modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-sliders" style="color:var(--primary-color);"></i> Filter Report</h3>
+                <button class="icon-btn close-modal" data-dismiss="filterModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body filter-body">
+                <div class="form-group sort-group">
+                    <label style="display:flex; align-items:center; gap:0.5rem;"><i class="fa-solid fa-arrow-up-z-a"></i> SORT BY</label>
+                    <select class="form-input">
+                        <option>— No Sort —</option>
+                        <option>Amount (High to Low)</option>
+                        <option>Order Date (Newest First)</option>
+                    </select>
+                </div>
+                
+                <div class="filter-section-title">
+                    <i class="fa-solid fa-filter"></i> COLUMN FILTERS
+                </div>
+                <div class="filter-grid">
+                    <div class="form-group-horiz">
+                        <label>Upload Date</label>
+                        <input type="date" class="form-input">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>IMEI</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>MD Name</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>Brand</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>Sub-Brand</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>Retailer Code</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>Retailer Name</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>Updated Model</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>Quantity</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>MOP</label>
+                        <select class="form-input">
+                            <option>All</option>
+                            <option>YES</option>
+                            <option>NO</option>
+                        </select>
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>MOP Slab</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>TL Name</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>BSM Name</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>Club</label>
+                        <input type="text" class="form-input" placeholder="Filter...">
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>NLP</label>
+                        <select class="form-input">
+                            <option>All</option>
+                            <option>Y</option>
+                            <option>N</option>
+                        </select>
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>DP</label>
+                        <select class="form-input">
+                            <option>All</option>
+                            <option>Y</option>
+                            <option>N</option>
+                        </select>
+                    </div>
+                    <div class="form-group-horiz">
+                        <label>Purchase Date</label>
+                        <input type="date" class="form-input">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer split-footer">
+                <button class="btn-outline" id="clearFilterBtn">Clear All</button>
+                <button class="btn-submit red-btn" id="applyFilterBtn">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+    <!-- Create Retailer Modal -->
+    <div class="modal-overlay" id="createRetailerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-store" style="color:var(--primary-color);"></i> Create Retailer</h3>
+                <button class="icon-btn close-modal" data-dismiss="createRetailerModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body filter-body" style="gap: 1.5rem;">
+                <!-- Mandatory Fields -->
+                <div class="filter-section-title" style="font-weight:600; border-bottom:1px solid var(--border-color); padding-bottom:0.5rem; margin-bottom:1rem;"><i class="fa-solid fa-circle-exclamation" style="color:#d97706;"></i> Required Information</div>
+                <div class="filter-grid" style="grid-template-columns: 1fr 1fr; max-height: none; overflow-y: visible;">
+                    <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem;">
+                        <label style="font-size:0.85rem; font-weight:500;">Retailer Name *</label>
+                        <input type="text" class="form-input" id="newRetName" placeholder="e.g. Smart Gadgets">
+                    </div>
+                    <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem;">
+                        <label style="font-size:0.85rem; font-weight:500;">Retailer Code *</label>
+                        <input type="text" class="form-input" id="newRetCode" placeholder="e.g. RET-001">
+                    </div>
+                    <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem;">
+                        <label style="font-size:0.85rem; font-weight:500;">Mobile Number *</label>
+                        <input type="text" class="form-input" id="newRetMobile" placeholder="10-digit number">
+                    </div>
+                    <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem;">
+                        <label style="font-size:0.85rem; font-weight:500;">Email Address *</label>
+                        <input type="email" class="form-input" id="newRetEmail" placeholder="e.g. contact@store.com">
+                    </div>
+                </div>
+                <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem; margin-top:0.5rem; margin-bottom:1.5rem;">
+                    <label style="font-size:0.85rem; font-weight:500;">Address *</label>
+                    <input type="text" class="form-input" id="newRetAddress" placeholder="Full store address">
+                </div>
+                
+                <!-- Optional Fields -->
+                <div class="filter-section-title" style="font-weight:600; border-bottom:1px solid var(--border-color); padding-bottom:0.5rem; margin-bottom:1rem;"><i class="fa-regular fa-circle-question" style="color:#6b7280;"></i> Optional Details</div>
+                <div class="filter-grid" style="grid-template-columns: 1fr 1fr; max-height: none; overflow-y: visible;">
+                    <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem;">
+                        <label style="font-size:0.85rem; font-weight:500;">MD Name</label>
+                        <input type="text" class="form-input" id="newRetMD" placeholder="Managing Director">
+                    </div>
+                    <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem;">
+                        <label style="font-size:0.85rem; font-weight:500;">Branch</label>
+                        <input type="text" class="form-input" id="newRetBranch" placeholder="e.g. North HQ">
+                    </div>
+                    <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem;">
+                        <label style="font-size:0.85rem; font-weight:500;">Sub-Branch</label>
+                        <input type="text" class="form-input" id="newRetSubBranch" placeholder="e.g. Zone 1">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer split-footer" style="padding:1rem 1.5rem; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; margin-top:1rem;">
+                <button class="btn-outline close-modal" data-dismiss="createRetailerModal">Cancel</button>
+                <button class="btn-submit" id="saveRetailerBtn" style="background:var(--primary-color); border:none; color:white; padding:0.5rem 1.5rem; border-radius:6px; cursor:pointer;">Save Retailer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Item Modal -->
+    <div class="modal-overlay" id="createItemModal">
+        <div class="modal" style="max-width:400px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-box" style="color:var(--primary-color);"></i> Create Item</h3>
+                <button class="icon-btn close-modal" data-dismiss="createItemModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem; display:flex; flex-direction:column; gap:1.5rem;">
+                <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem;">
+                    <label style="font-weight:500; font-size:0.85rem; color:var(--text-main);">Model Name *</label>
+                    <input type="text" class="form-input" id="newItemName" placeholder="e.g. Galaxy S24 Ultra">
+                </div>
+                <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem;">
+                    <label style="font-weight:500; font-size:0.85rem; color:var(--text-main);">Model Price *</label>
+                    <div class="search-box" style="border:1px solid var(--border-color); width:100%; max-width:none; display:flex; align-items:center; border-radius:6px; overflow:hidden;">
+                        <span style="padding:0.5rem 1rem; font-weight:600; color:var(--text-muted); background:#f9fafb; border-right:1px solid var(--border-color);">₹</span>
+                        <input type="number" id="newItemPrice" placeholder="Price Amount" style="border:none; padding:0.5rem; flex:1; outline:none;">
+                    </div>
+                </div>
+                <div class="form-group" style="display:flex; flex-direction:column; gap:0.25rem;">
+                    <label style="font-weight:500; font-size:0.85rem; color:var(--text-main);">Profit Margin (₹ per item)</label>
+                    <div class="search-box" style="border:1px solid var(--border-color); width:100%; max-width:none; display:flex; align-items:center; border-radius:6px; overflow:hidden;">
+                        <span style="padding:0.5rem 1rem; font-weight:600; color:var(--text-muted); background:#f9fafb; border-right:1px solid var(--border-color);">₹</span>
+                        <input type="number" id="newItemMargin" placeholder="Enter Amount" style="border:none; padding:0.5rem; flex:1; outline:none;">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer split-footer" style="padding: 1rem 1.5rem; border-top:1px solid var(--border-color); display:flex; justify-content:space-between;">
+                <button class="btn-outline close-modal" data-dismiss="createItemModal">Cancel</button>
+                <button class="btn-submit" id="saveItemBtn" style="background:var(--primary-color); border:none; color:white; padding:0.5rem 1.5rem; border-radius:6px; cursor:pointer;">Save Item</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Report Drawer/Modal -->
+    <div class="modal-overlay" id="manageReportModal">
+        <div class="drawer-right">
+            <div class="drawer-header">
+                <h3>
+                    <i class="fa-solid fa-sliders"></i> Manage Report 
+                    <span class="badge-count">17/17 cols</span>
+                </h3>
+                <button class="icon-btn close-modal" data-dismiss="manageReportModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="drawer-instructions">
+                <div><i class="fa-solid fa-bars" style="color:#d1d5db;"></i> Drag group header to reorder groups</div>
+                <div style="margin-top: 5px;"><i class="fa-solid fa-bars" style="color:#d1d5db;"></i> Drag column within group to reorder</div>
+            </div>
+            <div class="drawer-body">
+                <!-- Group 1 -->
+                <div class="column-group">
+                    <div class="group-header group-blue">
+                        <i class="fa-solid fa-grip-vertical grip-icon"></i> REPORT COLUMNS
+                    </div>
+                    <div class="group-items">
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> Upload Date</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> IMEI</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> MD Name</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> Brand</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> Sub-Brand</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> Retailer Code</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> Retailer Name</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> Updated Model</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> Quantity</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> MOP</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> MOP Slab</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> TL Name</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> BSM Name</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> Club</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> NLP</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> DP</label>
+                        <label class="col-item"><i class="fa-solid fa-grip-vertical handle"></i><input type="checkbox" checked> Purchase Date</label>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-footer split-footer">
+                <button class="btn-outline" id="resetReportBtn">Reset Default</button>
+                <button class="btn-submit red-btn" id="applyReportBtn">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- SheetJS for real Excel parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="user.js?v=2.0"></script>
+    <!-- Item History Modal -->
+    <div class="modal-overlay" id="itemHistoryModal">
+        <div class="modal" style="max-width:500px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary-color);"></i> Item History: <span id="historyItemName">-</span></h3>
+                <button class="icon-btn close-modal" data-dismiss="itemHistoryModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="itemHistoryBody" style="padding: 1.5rem; max-height: 400px; overflow-y: auto; display:flex; flex-direction:column; gap:12px;">
+                <!-- History items loaded here -->
+            </div>
+            <div class="modal-footer" style="padding: 1rem 1.5rem; border-top:1px solid var(--border-color); display:flex; justify-content:flex-end;">
+                <button class="btn-outline close-modal" data-dismiss="itemHistoryModal">Close</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

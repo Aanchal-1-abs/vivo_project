@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles Management Component</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/admin/styles.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <div class="user-management-component">
+        <div class="component-header">
+            <div class="header-titles">
+                <div class="title-with-icon">
+                    <div class="title-icon"><i class="fa-solid fa-users"></i></div>
+                    <h2>User Management</h2>
+                </div>
+                <p>Manage access and permissions.</p>
+            </div>
+            <button class="btn-add-staff" id="addUserBtn">
+                <i class="fa-solid fa-user-plus"></i> Add Staff
+            </button>
+        </div>
+
+        <div class="list-container">
+            <div class="list-headers desktop-only">
+                <div class="col-user">USER</div>
+                <div class="col-role">ROLE</div>
+                <div class="col-permissions">PERMISSIONS</div>
+                <div class="col-status">STATUS</div>
+                <div class="col-joined">JOINED</div>
+                <div class="col-actions">ACTIONS</div>
+            </div>
+            <div class="list-body" id="usersTableBody">
+                <!-- JS dynamically injects cards here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Staff Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <button class="icon-btn close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Staff</h3>
+                <p id="modalSubtitle">Create login credentials for a new employee.</p>
+            </div>
+            <div class="modal-body">
+                <form id="editUserForm">
+                    <input type="hidden" id="editUserId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>STATUS</label>
+                            <select id="editUserStatus" class="form-input">
+                                <option value="active">Active</option>
+                                <option value="suspended">Suspended</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>PERMISSIONS</label>
+                            <input type="text" id="editPermissions" class="form-input" placeholder="e.g. 1 of 13">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>USERNAME</label>
+                            <input type="text" id="editUsername" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>PASSWORD</label>
+                            <input type="password" id="editPassword" class="form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>FULL NAME</label>
+                        <input type="text" id="editUserName" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>PHONE NUMBER (OR EMAIL)</label>
+                            <input type="text" id="editUserEmail" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ROLE</label>
+                            <input type="text" id="editUserRole" class="form-input" value="USER" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit" id="submitModalBtn">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/admin/admin.js"></script>
+</body>
+</html>
