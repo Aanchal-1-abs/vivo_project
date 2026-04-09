@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- STRICT SYSTEM PURGE (Run once on load) ---
+    // --- PERSISTENCE: Data now survives refreshes ---
+    /*
     if (!sessionStorage.getItem('dashboard_strict_wipe_v1')) {
         localStorage.clear();
         console.warn('STRICT PURGE: Clearing LocalStorage and IndexedDB...');
@@ -19,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(forceReload, 2000);
         return; 
     }
+    */
 
     // --- Configuration: Set to true only when you want to learn retailers from Excel ---
     let AUTO_SYNC_MASTER = true; 
@@ -270,6 +272,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function initializeAllData() {
+        // --- SEED DUMMY MASTER DATA IF EMPTY ---
+        if (masterRetailers.length === 0) {
+            console.log('Seeding dummy retailers...');
+            masterRetailers = [
+                { id: 1, name: 'Demo Retailer A', code: 'RET-001', branch: 'North', subBranch: 'Zone 1', status: 'Active' },
+                { id: 2, name: 'Demo Retailer B', code: 'RET-002', branch: 'South', subBranch: 'Zone 2', status: 'Active' }
+            ];
+            saveToStorage();
+        }
+
         // Load Sales/Report Data
         const savedReports = await loadFromDB(STORE_NAME, 'currentReportData');
         if (savedReports) {
@@ -287,20 +299,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Load Expense Data
-        const savedExpenses = await loadFromDB(EXPENSE_STORE, 'currentExpenseData');
-        if (savedExpenses) {
-            expenseData = savedExpenses;
-            const savedExpPage = localStorage.getItem('currentExpensePage');
-            const savedExpSize = localStorage.getItem('currentExpenseSize');
-            if (savedExpPage) expenseCurrentPage = parseInt(savedExpPage);
-            if (savedExpSize) expenseRowsPerPage = parseInt(savedExpSize);
-            
-            // Sync UI
-            const expSizeEl = document.getElementById('expensePageSize');
-            if (expSizeEl) expSizeEl.value = expenseRowsPerPage;
-            
-            renderExpenseTable(expenseData);
+        let savedExpenses = await loadFromDB(EXPENSE_STORE, 'currentExpenseData');
+        
+        // --- SEED DUMMY EXPENSES IF EMPTY ---
+        if (!savedExpenses || savedExpenses.length === 0) {
+            console.log('Seeding dummy expenses...');
+            const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            savedExpenses = [
+                { 'vch No': 'D-101', 'Date': today, 'Head': 'Marketing', 'Ledger Name': 'Demo Retailer A', 'Amount': 5000, 'Narration': 'Promotional activity' },
+                { 'vch No': 'D-102', 'Date': today, 'Head': 'Rent', 'Ledger Name': 'Demo Retailer B', 'Amount': 12000, 'Narration': 'Store maintenance' }
+            ];
+            await saveToDB(EXPENSE_STORE, 'currentExpenseData', savedExpenses);
         }
+
+        expenseData = savedExpenses;
+        const savedExpPage = localStorage.getItem('currentExpensePage');
+        const savedExpSize = localStorage.getItem('currentExpenseSize');
+        if (savedExpPage) expenseCurrentPage = parseInt(savedExpPage);
+        if (savedExpSize) expenseRowsPerPage = parseInt(savedExpSize);
+        
+        // Sync UI
+        const expSizeEl = document.getElementById('expensePageSize');
+        if (expSizeEl) expSizeEl.value = expenseRowsPerPage;
+        
+        renderExpenseTable(expenseData);
 
         // Load Master Pagination settings
         const retSize = localStorage.getItem('retailerRowsPerPage');
@@ -633,7 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 importExcelBtn.disabled = true;
 
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = async function(e) {
                     try {
                         const data = new Uint8Array(e.target.result);
                         const workbook = XLSX.read(data, {type: 'array', cellDates: true});
@@ -670,7 +692,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             json = XLSX.utils.sheet_to_json(worksheet, { raw: false, dateNF: "dd-mm-yyyy" });
                         }
 
-                        // Only take 1st 10 entries as requested
+                        // Take exactly the first 10 rows for simulation as requested
                         const limitedJson = json.slice(0, 10);
                         currentReportData = limitedJson;
                         currentPage = 1; 
@@ -727,9 +749,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             renderRetailerTable();
                         }
                         // ----------------------------------------------------------------
-
+                        
+                        // Save to IndexedDB immediately for full persistence
+                        await saveToDB(STORE_NAME, 'currentReportData', currentReportData);
                         renderFinalReport(currentReportData);
-                        saveToDB(STORE_NAME, 'currentReportData', currentReportData);
                         
                         importExcelBtn.innerHTML = '<i class="fas fa-file-excel"></i> Import Excel';
                         importExcelBtn.disabled = false;
