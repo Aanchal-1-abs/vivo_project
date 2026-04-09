@@ -272,19 +272,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function initializeAllData() {
-        // --- SEED DUMMY MASTER DATA IF EMPTY ---
+        // --- SEED 10 DEMO RETAILERS IF EMPTY ---
         if (masterRetailers.length === 0) {
-            console.log('Seeding dummy retailers...');
+            console.log('Seeding 10 demo retailers...');
             masterRetailers = [
-                { id: 1, name: 'Demo Retailer A', code: 'RET-001', branch: 'North', subBranch: 'Zone 1', status: 'Active' },
-                { id: 2, name: 'Demo Retailer B', code: 'RET-002', branch: 'South', subBranch: 'Zone 2', status: 'Active' }
+                { id: 1, name: 'Sharma Mobile Hub', code: 'RET-001', mdName: 'Rajesh Sharma', branch: 'North', subBranch: 'Zone 1', address: '12 MG Road, Delhi', mobile: '9876543210', email: 'sharma@mobhub.in' },
+                { id: 2, name: 'Krishna Telecom', code: 'RET-002', mdName: 'Suresh Kumar', branch: 'South', subBranch: 'Zone 2', address: '45 Anna Nagar, Chennai', mobile: '9876543211', email: 'krishna@telecom.in' },
+                { id: 3, name: 'Gupta Electronics', code: 'RET-003', mdName: 'Amit Gupta', branch: 'East', subBranch: 'Zone 3', address: '78 Park Street, Kolkata', mobile: '9876543212', email: 'gupta@electronics.in' },
+                { id: 4, name: 'Patel Communications', code: 'RET-004', mdName: 'Nitin Patel', branch: 'West', subBranch: 'Zone 4', address: '23 CG Road, Ahmedabad', mobile: '9876543213', email: 'patel@comm.in' },
+                { id: 5, name: 'Singh Digital Store', code: 'RET-005', mdName: 'Harpreet Singh', branch: 'North', subBranch: 'Zone 5', address: '56 Mall Road, Ludhiana', mobile: '9876543214', email: 'singh@digital.in' },
+                { id: 6, name: 'Reddy Mobile World', code: 'RET-006', mdName: 'Venkat Reddy', branch: 'South', subBranch: 'Zone 6', address: '89 Jubilee Hills, Hyderabad', mobile: '9876543215', email: 'reddy@mobileworld.in' },
+                { id: 7, name: 'Jain Phone Palace', code: 'RET-007', mdName: 'Sanjay Jain', branch: 'Central', subBranch: 'Zone 7', address: '34 Sadar Bazar, Indore', mobile: '9876543216', email: 'jain@phonepalace.in' },
+                { id: 8, name: 'Mehta Gadgets', code: 'RET-008', mdName: 'Kiran Mehta', branch: 'West', subBranch: 'Zone 8', address: '67 FC Road, Pune', mobile: '9876543217', email: 'mehta@gadgets.in' },
+                { id: 9, name: 'Agarwal Smart Shop', code: 'RET-009', mdName: 'Pradeep Agarwal', branch: 'East', subBranch: 'Zone 9', address: '12 Civil Lines, Lucknow', mobile: '9876543218', email: 'agarwal@smartshop.in' },
+                { id: 10, name: 'Das Mobile Mart', code: 'RET-010', mdName: 'Bikash Das', branch: 'East', subBranch: 'Zone 10', address: '90 GS Road, Guwahati', mobile: '9876543219', email: 'das@mobilemart.in' }
             ];
             saveToStorage();
         }
 
         // Load Sales/Report Data
         const savedReports = await loadFromDB(STORE_NAME, 'currentReportData');
-        if (savedReports) {
+        if (savedReports && savedReports.length > 0) {
             currentReportData = savedReports;
             const savedPage = localStorage.getItem('currentReportPage');
             const savedSize = localStorage.getItem('currentReportSize');
@@ -296,19 +304,84 @@ document.addEventListener('DOMContentLoaded', () => {
                 const el = document.getElementById(`${p}PageSize`);
                 if (el) el.value = rowsPerPage;
             });
+        } else {
+            // --- SEED 10 DEMO SALES RECORDS IF EMPTY ---
+            console.log('Seeding 10 demo sales records...');
+            const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const demoSalesModels = [
+                { model: 'Y19s 5G(4+64G)', imei: '860012345678901', mop: 'YES', mopSlab: '5%', nlp: 'Y', dp: 'N' },
+                { model: 'Y19s 5G(4+128G)', imei: '860012345678902', mop: 'YES', mopSlab: '6%', nlp: 'Y', dp: 'Y' },
+                { model: 'T4 Lite 5G(4+128G)', imei: '860012345678903', mop: 'NO', mopSlab: '-', nlp: 'N', dp: 'N' },
+                { model: 'Y19e(4+64G)', imei: '860012345678904', mop: 'YES', mopSlab: '4%', nlp: 'Y', dp: 'N' },
+                { model: 'Y400 Pro 5G(8+256G)', imei: '860012345678905', mop: 'YES', mopSlab: '8%', nlp: 'Y', dp: 'Y' },
+                { model: 'Y31 5G(6+128G)', imei: '860012345678906', mop: 'NO', mopSlab: '-', nlp: 'N', dp: 'N' },
+                { model: 'Y19s 5G(6+128G)', imei: '860012345678907', mop: 'YES', mopSlab: '5%', nlp: 'Y', dp: 'Y' },
+                { model: 'T4 Lite 5G(6+128G)', imei: '860012345678908', mop: 'YES', mopSlab: '5%', nlp: 'N', dp: 'N' },
+                { model: 'Y31 5G(8+128G)', imei: '860012345678909', mop: 'NO', mopSlab: '-', nlp: 'Y', dp: 'N' },
+                { model: 'Y400 Pro 5G(12+256G)', imei: '860012345678910', mop: 'YES', mopSlab: '10%', nlp: 'Y', dp: 'Y' }
+            ];
+            const demoRetailerNames = ['Sharma Mobile Hub','Krishna Telecom','Gupta Electronics','Patel Communications','Singh Digital Store','Reddy Mobile World','Jain Phone Palace','Mehta Gadgets','Agarwal Smart Shop','Das Mobile Mart'];
+            const demoRetailerCodes = ['RET-001','RET-002','RET-003','RET-004','RET-005','RET-006','RET-007','RET-008','RET-009','RET-010'];
+            const demoMDNames = ['Rajesh Sharma','Suresh Kumar','Amit Gupta','Nitin Patel','Harpreet Singh','Venkat Reddy','Sanjay Jain','Kiran Mehta','Pradeep Agarwal','Bikash Das'];
+            const demoBranches = ['North','South','East','West','North','South','Central','West','East','East'];
+            const demoSubBranches = ['Zone 1','Zone 2','Zone 3','Zone 4','Zone 5','Zone 6','Zone 7','Zone 8','Zone 9','Zone 10'];
+            const demoTLNames = ['Arjun TL','Vikram TL','Manoj TL','Deepak TL','Rahul TL','Ravi TL','Sunil TL','Akash TL','Ankit TL','Rohan TL'];
+            const demoBSMNames = ['Meera BSM','Priya BSM','Nisha BSM','Kavita BSM','Pooja BSM','Sita BSM','Anita BSM','Rekha BSM','Geeta BSM','Swati BSM'];
+            const demoClubs = ['Gold','Silver','Bronze','Gold','Platinum','Silver','Bronze','Gold','Silver','Platinum'];
+
+            currentReportData = demoSalesModels.map((dm, idx) => ({
+                'Upload Date': today,
+                'IMEI': dm.imei,
+                'MD Name': demoMDNames[idx],
+                'Brand': 'vivo',
+                'Sub-Brand': 'vivo',
+                'Retailer Code': demoRetailerCodes[idx],
+                'Retailer Name': demoRetailerNames[idx],
+                'Updated Model': dm.model,
+                'Quantity': 1,
+                'MOP': dm.mop,
+                'MOP Slab': dm.mopSlab,
+                'TL Name': demoTLNames[idx],
+                'BSM Name': demoBSMNames[idx],
+                'Club': demoClubs[idx],
+                'NLP': dm.nlp,
+                'DP': dm.dp,
+                'Purchase Date': today
+            }));
+            currentPage = 1;
+            await saveToDB(STORE_NAME, 'currentReportData', currentReportData);
         }
 
         // Load Expense Data
         let savedExpenses = await loadFromDB(EXPENSE_STORE, 'currentExpenseData');
         
-        // --- SEED DUMMY EXPENSES IF EMPTY ---
+        // --- SEED 10 DEMO EXPENSES IF EMPTY ---
         if (!savedExpenses || savedExpenses.length === 0) {
-            console.log('Seeding dummy expenses...');
+            console.log('Seeding 10 demo expenses...');
             const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
-            savedExpenses = [
-                { 'vch No': 'D-101', 'Date': today, 'Head': 'Marketing', 'Ledger Name': 'Demo Retailer A', 'Amount': 5000, 'Narration': 'Promotional activity' },
-                { 'vch No': 'D-102', 'Date': today, 'Head': 'Rent', 'Ledger Name': 'Demo Retailer B', 'Amount': 12000, 'Narration': 'Store maintenance' }
+            const demoHeadsArr = ['Marketing', 'Rent', 'Electricity', 'Internet', 'Advertising', 'Transport', 'Salary', 'Maintenance', 'Insurance', 'Miscellaneous'];
+            const demoRetNamesExp = ['Sharma Mobile Hub','Krishna Telecom','Gupta Electronics','Patel Communications','Singh Digital Store','Reddy Mobile World','Jain Phone Palace','Mehta Gadgets','Agarwal Smart Shop','Das Mobile Mart'];
+            const demoAmounts = [5000, 12000, 3500, 8000, 6500, 4200, 15000, 7500, 9000, 2800];
+            const demoNarrations = [
+                'Promotional activity for store launch',
+                'Monthly store rent payment',
+                'Electricity bill for showroom',
+                'Broadband and WiFi charges',
+                'Newspaper and digital ads',
+                'Delivery vehicle fuel cost',
+                'Staff salary advance',
+                'Store AC servicing',
+                'Annual insurance premium',
+                'Stationery and office supplies'
             ];
+            savedExpenses = demoHeadsArr.map((head, idx) => ({
+                'vch No': `VCH-${201 + idx}`,
+                'Date': today,
+                'Head': head,
+                'Ledger Name': demoRetNamesExp[idx],
+                'Amount': demoAmounts[idx],
+                'Narration': demoNarrations[idx]
+            }));
             await saveToDB(EXPENSE_STORE, 'currentExpenseData', savedExpenses);
         }
 
